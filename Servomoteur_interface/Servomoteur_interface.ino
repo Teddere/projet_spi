@@ -1,0 +1,38 @@
+#include <Servo.h>
+
+Servo monServo1, monServo2, monServo3, monServo4;
+
+void setup() {
+  Serial.begin(9600);   // communication série avec Python
+
+  monServo1.attach(2);   // Pin du servo1
+  monServo2.attach(4);  // Pin du servo2
+  monServo3.attach(8);   // Pin du servo3
+  monServo4.attach(13);   // Pin du servo4
+
+  monServo1.write(90);   // position initiale à 90°
+  monServo2.write(90);   // position initiale à 90°
+  monServo3.write(90);   // position initiale à 90°
+  monServo4.write(90);   // position initiale à 90°
+}
+
+void loop() {
+  // Vérifier s'il y a des données reçues depuis Python
+  if (Serial.available() > 0) {
+    String data = Serial.readStringUntil('\n');  // lire jusqu'au retour à la ligne ex: "2,45"
+
+    // Sépare "index,angle" en deux valeurs
+    // indexOf(',') trouve la position de la virgule dans la chaîne
+    int virgule = data.indexOf(',');
+    int index = data.substring(0, virgule).toInt();       // chiffre avant la virgule = numéro du moteur
+    int angle = data.substring(virgule + 1).toInt();      // chiffre après la virgule = angle
+
+    // Vérifier que l'angle est valide avant de bouger le servo
+    if (angle >= 0 && angle <= 180) {
+      if (index == 0) monServo1.write(angle);  // Moteur 1
+      if (index == 1) monServo2.write(angle);  // Moteur 2
+      if (index == 2) monServo3.write(angle);  // Moteur 3
+      if (index == 3) monServo4.write(angle);  // Moteur 4
+    }
+  }
+}
