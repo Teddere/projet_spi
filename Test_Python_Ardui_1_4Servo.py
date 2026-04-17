@@ -3,7 +3,7 @@ import serial
 import time
 
 # Connexion à l'Arduino (vérifie le bon port COM)
-arduino = serial.Serial("COM3", 9600, timeout=1)
+arduino = serial.Serial("COM4", 9600, timeout=1)
 time.sleep(2)  # attendre que l'Arduino démarre
 
 while True:

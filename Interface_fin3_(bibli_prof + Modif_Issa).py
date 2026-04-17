@@ -443,7 +443,7 @@ class SimulateurApp:
         grille = tk.Frame(col, bg=self.BG_FONCE)
         grille.pack()
 
-        angles_initiaux  = [90.0, 90.0, 90.0, 90.0] 
+        angles_initiaux  = [0.0, 180.0, 180.0, 0.0] 
         #doit correspondre aux angles_initiaux mis sur le code arduino
         positions_grille = [(1, 0), (0, 0), (0, 1), (1, 1)]
 
