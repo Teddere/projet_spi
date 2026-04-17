@@ -5,10 +5,10 @@ Servo monServo1, monServo2, monServo3, monServo4;
 void setup() {
   Serial.begin(9600);   // communication série avec Python
 
-  monServo1.attach(9);   // Pin du servo1
-  monServo2.attach(11);  // Pin du servo2
-  monServo3.attach(5);   // Pin du servo3
-  monServo4.attach(6);   // Pin du servo4
+  monServo1.attach(5);   // Pin du servo1 <=> Aimant 1 sur la silulation
+  monServo2.attach(6);  // Pin du servo2 <=> Aimant 2 sur la silulation
+  monServo3.attach(9);   // Pin du servo3 <=> Aimant 3 sur la silulation
+  monServo4.attach(3);   // Pin du servo4 <=> Aimant 4 sur la silulation
 
   monServo1.write(90);   // position initiale à 90°
   monServo2.write(90);   // position initiale à 90°
